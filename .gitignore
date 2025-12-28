@@ -5,3 +5,4 @@ env/
 ENV/
 uploads/
 imgs/
+app/download_*

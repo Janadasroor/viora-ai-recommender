@@ -1,11 +1,29 @@
-import tensorflow as tf
-from tensorflow.keras.applications import ResNet50
+from transformers import ViTForImageClassification, ViTImageProcessor
 
-# Load once at startup
-def load_model():
-    model = ResNet50(weights="imagenet", include_top=False, pooling="avg")
-    print("ResNet50 loaded.")
-    return model
+class ModelManager:
+    def __init__(self):
+        self.current_model_name = None
+        self.model = None
+        self.processor = None
+        # Default to ViT
+        self.load_model("vit")
+
+    def load_model(self, model_name):
+        if model_name == self.current_model_name and self.model is not None:
+            return
+
+        if model_name == "vit":
+            repo_id = "JanadaSroor/vit-nsfw-classifier"
+            self.processor = ViTImageProcessor.from_pretrained(repo_id)
+            # Load classification model which also contains the base ViT for embeddings
+            self.model = ViTForImageClassification.from_pretrained(repo_id)
+            self.current_model_name = "vit"
+            print(f"ViT ({repo_id}) loaded for classification and embeddings.")
+        else:
+            raise ValueError(f"Unknown model name: {model_name}. Only 'vit' is supported.")
+
+    def get_model(self):
+        return self.model, self.processor, self.current_model_name
 
 # Global singleton
-model = load_model()
+model_manager = ModelManager()
