@@ -16,4 +16,3 @@ scores, embeddings, spectrogram = yamnet_model(y)
 
 # Aggregate embeddings
 audio_embedding = tf.reduce_mean(embeddings, axis=0).numpy()  # shape: (1024,)
-print("Audio embedding shape:", audio_embedding.shape)

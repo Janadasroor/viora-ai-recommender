@@ -6,3 +6,9 @@ ENV/
 uploads/
 imgs/
 app/download_*
+=4.31.0
+generated_audio/
+verify_env.py
+__pycache__/
+embeddings/
+
